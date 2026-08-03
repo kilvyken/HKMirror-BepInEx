@@ -1,0 +1,270 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <Platforms>AnyCPU</Platforms>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>HKMirror</RootNamespace>
+    <AssemblyName>HKMirror</AssemblyName>
+    <AssemblyTitle>HKMirror</AssemblyTitle>
+    <AssemblyVersion>2.1.0.0</AssemblyVersion>
+    <FileVersion>2.1.0.1</FileVersion>
+    <Version>2.1.0-bepinex.1</Version>
+    <Deterministic>true</Deterministic>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>CS1591;CS0618;CS0612</NoWarn>
+    <!--
+      游戏路径解析优先级：
+      1. 显式参数 -p:GameRoot=... / -p:ManagedDir=...
+      2. HOLLOW_KNIGHT_ROOT 环境变量
+      3. 常见 Steam/GOG 安装路径（自动探测）
+      4. 仓库旁的 HKtools 依赖目录（旧版 DLL 子集，兜底）
+    -->
+    <GameRoot Condition="'$(GameRoot)' == ''">$(HOLLOW_KNIGHT_ROOT)</GameRoot>
+    <GameRoot Condition="'$(GameRoot)' == '' and Exists('C:\Program Files (x86)\Steam\steamapps\common\Hollow Knight\hollow_knight_Data\Managed\Assembly-CSharp.dll')">C:\Program Files (x86)\Steam\steamapps\common\Hollow Knight</GameRoot>
+    <GameRoot Condition="'$(GameRoot)' == '' and Exists('C:\Program Files\Steam\steamapps\common\Hollow Knight\hollow_knight_Data\Managed\Assembly-CSharp.dll')">C:\Program Files\Steam\steamapps\common\Hollow Knight</GameRoot>
+    <GameRoot Condition="'$(GameRoot)' == '' and Exists('D:\SteamLibrary\steamapps\common\Hollow Knight\hollow_knight_Data\Managed\Assembly-CSharp.dll')">D:\SteamLibrary\steamapps\common\Hollow Knight</GameRoot>
+    <GameRoot Condition="'$(GameRoot)' == '' and Exists('E:\SteamLibrary\steamapps\common\Hollow Knight\hollow_knight_Data\Managed\Assembly-CSharp.dll')">E:\SteamLibrary\steamapps\common\Hollow Knight</GameRoot>
+    <GameRoot Condition="'$(GameRoot)' == '' and Exists('D:\Steam\steamapps\common\Hollow Knight\hollow_knight_Data\Managed\Assembly-CSharp.dll')">D:\Steam\steamapps\common\Hollow Knight</GameRoot>
+    <GameRoot Condition="'$(GameRoot)' == '' and Exists('E:\Steam\steamapps\common\Hollow Knight\hollow_knight_Data\Managed\Assembly-CSharp.dll')">E:\Steam\steamapps\common\Hollow Knight</GameRoot>
+    <GameRoot Condition="'$(GameRoot)' == '' and Exists('C:\Games\Hollow Knight\hollow_knight_Data\Managed\Assembly-CSharp.dll')">C:\Games\Hollow Knight</GameRoot>
+    <GameRoot Condition="'$(GameRoot)' == '' and Exists('D:\Games\Hollow Knight\hollow_knight_Data\Managed\Assembly-CSharp.dll')">D:\Games\Hollow Knight</GameRoot>
+    <GameRoot Condition="'$(GameRoot)' == '' and Exists('E:\Games\Hollow Knight\hollow_knight_Data\Managed\Assembly-CSharp.dll')">E:\Games\Hollow Knight</GameRoot>
+
+    <ManagedDir Condition="'$(ManagedDir)' == '' and '$(GameRoot)' != '' and Exists('$(GameRoot)\hollow_knight_Data\Managed\Assembly-CSharp.dll')">$(GameRoot)\hollow_knight_Data\Managed</ManagedDir>
+    <ManagedDir Condition="'$(ManagedDir)' == '' and Exists('$(MSBuildThisFileDirectory)..\..\HKtools\HK游戏原文件\Assembly-CSharp.dll')">$(MSBuildThisFileDirectory)..\..\HKtools\HK游戏原文件</ManagedDir>
+
+    <BepInExDir Condition="'$(BepInExDir)' == '' and '$(GameRoot)' != '' and Exists('$(GameRoot)\BepInEx')">$(GameRoot)\BepInEx</BepInExDir>
+    <BepInExCoreDir Condition="'$(BepInExCoreDir)' == '' and '$(BepInExDir)' != '' and Exists('$(BepInExDir)\core\BepInEx.dll')">$(BepInExDir)\core</BepInExCoreDir>
+    <BepInExCoreDir Condition="'$(BepInExCoreDir)' == '' and Exists('$(MSBuildThisFileDirectory)..\..\HKtools\HK游戏原文件\BepInEx.dll')">$(MSBuildThisFileDirectory)..\..\HKtools\HK游戏原文件</BepInExCoreDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>..\..\HKtools\HK游戏原文件\0Harmony.dll</HintPath>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>..\..\HKtools\HK游戏原文件\Assembly-CSharp-firstpass.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(ManagedDir)/Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Mono.Cecil">
+      <HintPath>..\..\HKtools\HK游戏原文件\Mono.Cecil.dll</HintPath>
+    </Reference>
+    <Reference Include="PlayMaker">
+      <HintPath>$(ManagedDir)/PlayMaker.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="TeamCherry.Localization">
+      <HintPath>..\..\HKtools\HK游戏原文件\TeamCherry.Localization.dll</HintPath>
+    </Reference>
+    <Reference Include="TeamCherry.TK2D">
+      <HintPath>..\..\HKtools\HK游戏原文件\TeamCherry.TK2D.dll</HintPath>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>..\..\HKtools\HK游戏原文件\Unity.TextMeshPro.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(ManagedDir)/UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AnimationModule">
+      <HintPath>..\..\HKtools\HK游戏原文件\UnityEngine.AnimationModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>..\..\HKtools\HK游戏原文件\UnityEngine.AudioModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(ManagedDir)/UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>..\..\HKtools\HK游戏原文件\UnityEngine.ImageConversionModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>..\..\HKtools\HK游戏原文件\UnityEngine.InputLegacyModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule">
+      <HintPath>..\..\HKtools\HK游戏原文件\UnityEngine.ParticleSystemModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.Physics2DModule">
+      <HintPath>..\..\HKtools\HK游戏原文件\UnityEngine.Physics2DModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.SceneManagementModule" Condition="Exists('$(ManagedDir)/UnityEngine.SceneManagementModule.dll')">
+      <HintPath>$(ManagedDir)/UnityEngine.SceneManagementModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AIModule" Condition="Exists('$(ManagedDir)/UnityEngine.AIModule.dll')">
+      <HintPath>$(ManagedDir)/UnityEngine.AIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AnimationModule" Condition="Exists('$(ManagedDir)/UnityEngine.AnimationModule.dll')">
+      <HintPath>$(ManagedDir)/UnityEngine.AnimationModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AudioModule" Condition="Exists('$(ManagedDir)/UnityEngine.AudioModule.dll')">
+      <HintPath>$(ManagedDir)/UnityEngine.AudioModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule" Condition="Exists('$(ManagedDir)/UnityEngine.ImageConversionModule.dll')">
+      <HintPath>$(ManagedDir)/UnityEngine.ImageConversionModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule" Condition="Exists('$(ManagedDir)/UnityEngine.IMGUIModule.dll')">
+      <HintPath>$(ManagedDir)/UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule" Condition="Exists('$(ManagedDir)/UnityEngine.InputLegacyModule.dll')">
+      <HintPath>$(ManagedDir)/UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.JSONSerializeModule" Condition="Exists('$(ManagedDir)/UnityEngine.JSONSerializeModule.dll')">
+      <HintPath>$(ManagedDir)/UnityEngine.JSONSerializeModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule" Condition="Exists('$(ManagedDir)/UnityEngine.ParticleSystemModule.dll')">
+      <HintPath>$(ManagedDir)/UnityEngine.ParticleSystemModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.Physics2DModule" Condition="Exists('$(ManagedDir)/UnityEngine.Physics2DModule.dll')">
+      <HintPath>$(ManagedDir)/UnityEngine.Physics2DModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule" Condition="Exists('$(ManagedDir)/UnityEngine.PhysicsModule.dll')">
+      <HintPath>$(ManagedDir)/UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ScreenCaptureModule" Condition="Exists('$(ManagedDir)/UnityEngine.ScreenCaptureModule.dll')">
+      <HintPath>$(ManagedDir)/UnityEngine.ScreenCaptureModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.SharedInternalsModule" Condition="Exists('$(ManagedDir)/UnityEngine.SharedInternalsModule.dll')">
+      <HintPath>$(ManagedDir)/UnityEngine.SharedInternalsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.SpriteShapeModule" Condition="Exists('$(ManagedDir)/UnityEngine.SpriteShapeModule.dll')">
+      <HintPath>$(ManagedDir)/UnityEngine.SpriteShapeModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule" Condition="Exists('$(ManagedDir)/UnityEngine.TextRenderingModule.dll')">
+      <HintPath>$(ManagedDir)/UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>..\..\HKtools\HK游戏原文件\UnityEngine.TextRenderingModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.TilemapModule" Condition="Exists('$(ManagedDir)/UnityEngine.TilemapModule.dll')">
+      <HintPath>$(ManagedDir)/UnityEngine.TilemapModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI" Condition="Exists('$(ManagedDir)/UnityEngine.UI.dll')">
+      <HintPath>$(ManagedDir)/UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>..\..\HKtools\HK游戏原文件\UnityEngine.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule" Condition="Exists('$(ManagedDir)/UnityEngine.UIModule.dll')">
+      <HintPath>$(ManagedDir)/UnityEngine.UIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>..\..\HKtools\HK游戏原文件\UnityEngine.UIModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestWWWModule" Condition="Exists('$(ManagedDir)/UnityEngine.UnityWebRequestWWWModule.dll')">
+      <HintPath>$(ManagedDir)/UnityEngine.UnityWebRequestWWWModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.VideoModule" Condition="Exists('$(ManagedDir)/UnityEngine.VideoModule.dll')">
+      <HintPath>$(ManagedDir)/UnityEngine.VideoModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json" Condition="Exists('$(ManagedDir)/Newtonsoft.Json.dll')">
+      <HintPath>$(ManagedDir)/Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="SharpDX" Condition="Exists('$(ManagedDir)/SharpDX.dll')">
+      <HintPath>$(ManagedDir)/SharpDX.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="SharpDX.DirectInput" Condition="Exists('$(ManagedDir)/SharpDX.DirectInput.dll')">
+      <HintPath>$(ManagedDir)/SharpDX.DirectInput.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="com.rlabrecque.steamworks.net" Condition="Exists('$(ManagedDir)/com.rlabrecque.steamworks.net.dll')">
+      <HintPath>$(ManagedDir)/com.rlabrecque.steamworks.net.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="TeamCherry.Cinematics" Condition="Exists('$(ManagedDir)/TeamCherry.Cinematics.dll')">
+      <HintPath>$(ManagedDir)/TeamCherry.Cinematics.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="TeamCherry.NestedFadeGroup" Condition="Exists('$(ManagedDir)/TeamCherry.NestedFadeGroup.dll')">
+      <HintPath>$(ManagedDir)/TeamCherry.NestedFadeGroup.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="TeamCherry.SharedUtils" Condition="Exists('$(ManagedDir)/TeamCherry.SharedUtils.dll')">
+      <HintPath>$(ManagedDir)/TeamCherry.SharedUtils.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.InputSystem" Condition="Exists('$(ManagedDir)/Unity.InputSystem.dll')">
+      <HintPath>$(ManagedDir)/Unity.InputSystem.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="XGamingRuntime" Condition="Exists('$(ManagedDir)/XGamingRuntime.dll')">
+      <HintPath>$(ManagedDir)/XGamingRuntime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExCoreDir)/BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MonoMod.RuntimeDetour">
+      <HintPath>$(BepInExCoreDir)/MonoMod.RuntimeDetour.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="MonoMod.Utils">
+      <HintPath>$(BepInExCoreDir)/MonoMod.Utils.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="ValidateReferencePaths" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(ManagedDir)' == ''"
+           Text="ManagedDir is not set and no Hollow Knight installation was auto-detected. Pass -p:GameRoot=&quot;&lt;game root&gt;&quot; (or -p:ManagedDir=&quot;&lt;hollow_knight_Data\Managed&gt;&quot;), set the HOLLOW_KNIGHT_ROOT environment variable, or place the game at a standard Steam/GOG path." />
+    <Error Condition="'$(BepInExCoreDir)' == ''"
+           Text="BepInExCoreDir is not set and BepInEx.dll was not auto-detected. Pass -p:BepInExCoreDir=... or install BepInEx into the game root (BepInEx\core\BepInEx.dll)." />
+    <Message Importance="high"
+             Condition="'$(GameRoot)' != ''"
+             Text="HKMirror: using GameRoot='$(GameRoot)'  ManagedDir='$(ManagedDir)'  BepInExCoreDir='$(BepInExCoreDir)'" />
+  </Target>
+
+  <!--
+    像 SFCore 一样：构建完成后自动把 HKMirror.dll 部署到游戏 BepInEx 插件目录。
+    - 仅当自动探测到游戏自带的 BepInEx（BepInExDir 非空）时生效；
+    - 只拷贝 dll/xml/pdb，与 build.ps1 的 dist 整理规则保持一致：
+      RuntimeDetour/MonoMod/0Harmony 等一律使用 BepInEx core 自带版本，避免插件目录重复放置；
+    - SkipUnchangedFiles 避免每次构建都重写未变化的文件。
+  -->
+  <Target Name="CopyPluginToGame" AfterTargets="Build" Condition="'$(BepInExDir)' != ''">
+    <MakeDir Directories="$(BepInExDir)\plugins\HKMirror" />
+    <Copy SourceFiles="$(TargetPath)"
+          DestinationFolder="$(BepInExDir)\plugins\HKMirror"
+          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).xml"
+          DestinationFolder="$(BepInExDir)\plugins\HKMirror"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(TargetDir)$(TargetName).xml')" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb"
+          DestinationFolder="$(BepInExDir)\plugins\HKMirror"
+          SkipUnchangedFiles="true"
+          Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
+    <Message Importance="high"
+             Text="HKMirror: auto-deployed to $(BepInExDir)\plugins\HKMirror" />
+  </Target>
+</Project>

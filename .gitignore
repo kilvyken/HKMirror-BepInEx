@@ -1,0 +1,8 @@
+.vs/
+**/bin/
+**/obj/
+dist/
+HKMirror/Generated/**/*.g.cs
+HKMirror/Generated/GENERATION_REPORT.txt
+*.user
+*.suo

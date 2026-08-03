@@ -1,0 +1,218 @@
+{
+  "root": "/mnt/data/HKMirror-BepInEx-Port",
+  "summary": {
+    "checks": 41,
+    "passed": 40,
+    "failed": 1,
+    "expected_environmental_failures": [
+      "C# compiler available for real build"
+    ]
+  },
+  "results": [
+    {
+      "name": "XML parse: HKMirror.csproj",
+      "ok": true,
+      "details": "parsed"
+    },
+    {
+      "name": "TargetFramework: HKMirror",
+      "ok": true,
+      "details": "net472"
+    },
+    {
+      "name": "PlatformTarget: HKMirror",
+      "ok": true,
+      "details": "AnyCPU"
+    },
+    {
+      "name": "Prefer32Bit: HKMirror",
+      "ok": true,
+      "details": "false"
+    },
+    {
+      "name": "XML parse: HKMirror.Generator.csproj",
+      "ok": true,
+      "details": "parsed"
+    },
+    {
+      "name": "TargetFramework: HKMirror.Generator",
+      "ok": true,
+      "details": "net472"
+    },
+    {
+      "name": "PlatformTarget: HKMirror.Generator",
+      "ok": true,
+      "details": "AnyCPU"
+    },
+    {
+      "name": "Prefer32Bit: HKMirror.Generator",
+      "ok": true,
+      "details": "false"
+    },
+    {
+      "name": "AssemblyName preserved",
+      "ok": true,
+      "details": "HKMirror"
+    },
+    {
+      "name": "RootNamespace preserved",
+      "ok": true,
+      "details": "HKMirror"
+    },
+    {
+      "name": "AssemblyVersion preserved",
+      "ok": true,
+      "details": "2.1.0.0"
+    },
+    {
+      "name": "Solution mapping",
+      "ok": true,
+      "details": "Debug|Any CPU.ActiveCfg = Debug|Any CPU: count=2"
+    },
+    {
+      "name": "Solution mapping",
+      "ok": true,
+      "details": "Debug|Any CPU.Build.0 = Debug|Any CPU: count=2"
+    },
+    {
+      "name": "Solution mapping",
+      "ok": true,
+      "details": "Release|Any CPU.ActiveCfg = Release|Any CPU: count=2"
+    },
+    {
+      "name": "Solution mapping",
+      "ok": true,
+      "details": "Release|Any CPU.Build.0 = Release|Any CPU: count=2"
+    },
+    {
+      "name": "No accidental x64 solution mapping",
+      "ok": true,
+      "details": "x64 absent"
+    },
+    {
+      "name": "Required file",
+      "ok": true,
+      "details": "README.md"
+    },
+    {
+      "name": "Required file",
+      "ok": true,
+      "details": "PORTING_NOTES.md"
+    },
+    {
+      "name": "Required file",
+      "ok": true,
+      "details": "COMPATIBILITY.md"
+    },
+    {
+      "name": "Required file",
+      "ok": true,
+      "details": "VALIDATION.md"
+    },
+    {
+      "name": "Required file",
+      "ok": true,
+      "details": "NOTICE.md"
+    },
+    {
+      "name": "Required file",
+      "ok": true,
+      "details": "LICENSE"
+    },
+    {
+      "name": "Required file",
+      "ok": true,
+      "details": "HKMirror/Plugin.cs"
+    },
+    {
+      "name": "Required file",
+      "ok": true,
+      "details": "HKMirror/PlayerDataAccess.cs"
+    },
+    {
+      "name": "Required file",
+      "ok": true,
+      "details": "HKMirror/Runtime/HookRuntime.cs"
+    },
+    {
+      "name": "Required file",
+      "ok": true,
+      "details": "HKMirror.Generator/Program.cs"
+    },
+    {
+      "name": "Required file",
+      "ok": true,
+      "details": "HKMirror.Generator/HookEmitter.cs"
+    },
+    {
+      "name": "Required file",
+      "ok": true,
+      "details": "build.ps1"
+    },
+    {
+      "name": "Required file",
+      "ok": true,
+      "details": "build.sh"
+    },
+    {
+      "name": "build.sh syntax",
+      "ok": true,
+      "details": "valid"
+    },
+    {
+      "name": "BepInEx entry point",
+      "ok": true,
+      "details": "BaseUnityPlugin + BepInPlugin present"
+    },
+    {
+      "name": "Hook backends",
+      "ok": true,
+      "details": "RuntimeDetour Hook + HookEndpointManager present"
+    },
+    {
+      "name": "BeforeOrig argument propagation",
+      "ok": true,
+      "details": "mutated generated Params values are forwarded"
+    },
+    {
+      "name": "Generated source directory is clean",
+      "ok": true,
+      "details": "no version-bound .g.cs files bundled"
+    },
+    {
+      "name": "C# lexical bracket balance",
+      "ok": true,
+      "details": "all balanced"
+    },
+    {
+      "name": "Modding API namespace",
+      "ok": true,
+      "details": "matches=0"
+    },
+    {
+      "name": "MMHOOK assembly dependency",
+      "ok": true,
+      "details": "matches=0"
+    },
+    {
+      "name": "Direct generated On namespace dependency",
+      "ok": true,
+      "details": "matches=0"
+    },
+    {
+      "name": "Direct generated IL namespace dependency",
+      "ok": true,
+      "details": "matches=0"
+    },
+    {
+      "name": "No bundled third-party/game binaries",
+      "ok": true,
+      "details": "none"
+    },
+    {
+      "name": "C# compiler available for real build",
+      "ok": false,
+      "details": "none in validation environment"
+    }
+  ]
+}
